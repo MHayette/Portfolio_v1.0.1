@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hayette Medessoukou — Data Analytics &amp; Développement</title>
+<meta name="description" content="Portfolio de Hayette Medessoukou, étudiante en Master 1 Data Analytics et Stratégie de l'Information (Université de Toulon). Projets data, développement web et gestion de projet. Recherche un stage de 3 mois dès mars 2027.">
+<meta name="theme-color" content="#0b1020">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   DESIGN : sidebar fixe à gauche (nom + navigation qui suit le scroll),
+   contenu à droite. Mode sombre par défaut, mode clair disponible.
+   Dates en police mono, lignes pointillées pour les archives.
+   ============================================================ */
+:root{
+  --bg:#f6f7fb; --bg-2:#eceff7; --fg:#1a2036; --muted:#5a6483; --line:#d9deec;
+  --accent:#0f8a7e; --accent-soft:rgba(15,138,126,.12); --dot:#e8553d; --card:#ffffff;
+  --glow:rgba(15,138,126,.10);
+  --f-display:"Bricolage Grotesque","Inter",system-ui,sans-serif;
+  --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0b1020; --bg-2:#10172c; --fg:#e6e9f5; --muted:#8e98b8; --line:#232c47;
+    --accent:#5eead4; --accent-soft:rgba(94,234,212,.10); --dot:#ff6b4a; --card:#111936;
+    --glow:rgba(94,234,212,.08); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0b1020; --bg-2:#10172c; --fg:#e6e9f5; --muted:#8e98b8; --line:#232c47;
+  --accent:#5eead4; --accent-soft:rgba(94,234,212,.10); --dot:#ff6b4a; --card:#111936;
+  --glow:rgba(94,234,212,.08); color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.65;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  -webkit-font-smoothing:antialiased;transition:background .4s,color .4s}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--accent);color:var(--bg)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+
+/* halo qui suit le curseur */
+.spot{position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(520px circle at var(--mx,70%) var(--my,20%),var(--glow),transparent 70%)}
+
+.wrap{position:relative;z-index:1;max-width:1160px;margin:0 auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px)}
+
+/* ---------- Sidebar ---------- */
+.side{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:space-between;padding-block:clamp(48px,9vh,96px) 40px}
+.brand{font-family:var(--f-display);font-weight:700;font-size:clamp(2.2rem,4.4vw,3.2rem);line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.brand .dot{color:var(--dot)}
+.role{font-family:var(--f-display);font-size:1.25rem;font-weight:500;margin:14px 0 0;min-height:1.6em}
+.role .swap{display:inline-block;color:var(--accent);transition:opacity .35s,transform .35s}
+.role .swap.out{opacity:0;transform:translateY(8px)}
+.tagline{color:var(--muted);max-width:30ch;margin:12px 0 0}
+.status{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:7px 14px;border:1px solid var(--line);border-radius:999px;font-size:.82rem;color:var(--muted);background:var(--bg-2)}
+.pulse{width:8px;height:8px;border-radius:50%;background:#22c55e;position:relative;flex:none}
+.pulse::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid #22c55e;animation:ping 2.2s ease-out infinite}
+@keyframes ping{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.8);opacity:0}}
+
+.nav{margin:44px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.nav a{display:flex;align-items:center;gap:14px;padding:8px 0;font-family:var(--f-mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);transition:color .25s}
+.nav a::before{content:"";width:32px;height:1px;background:var(--muted);transition:width .3s,background .3s}
+.nav a:hover,.nav a.on{color:var(--fg)}
+.nav a:hover::before,.nav a.on::before{width:72px;background:var(--accent)}
+
+.side-foot{display:flex;flex-direction:column;gap:18px}
+.social{display:flex;gap:18px;align-items:center}
+.social a{color:var(--muted);transition:color .25s,transform .25s;display:inline-flex}
+.social a:hover{color:var(--accent);transform:translateY(-2px)}
+.social svg{width:22px;height:22px;fill:currentColor}
+.mini{display:flex;align-items:center;gap:10px;font-family:var(--f-mono);font-size:.74rem;color:var(--muted)}
+.theme{margin-left:auto;background:none;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:5px 12px;font:inherit;cursor:pointer;transition:color .25s,border-color .25s}
+.theme:hover{color:var(--fg);border-color:var(--accent)}
+
+/* ---------- Contenu ---------- */
+main{padding-block:clamp(48px,9vh,96px) 40px;min-width:0}
+section{padding-bottom:clamp(72px,12vh,128px);scroll-margin-top:24px}
+.h{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 28px;display:flex;align-items:center;gap:12px}
+.h::after{content:"";flex:1;height:1px;background:var(--line)}
+p{margin:0 0 16px}
+.lead p{color:var(--muted)}
+.lead strong{color:var(--fg);font-weight:600}
+.lead a{color:var(--fg);border-bottom:1px solid var(--accent);transition:color .2s}
+.lead a:hover{color:var(--accent)}
+
+/* listes au survol : les autres s'estompent */
+.list{display:flex;flex-direction:column;gap:6px}
+.item{position:relative;display:grid;grid-template-columns:110px minmax(0,1fr);gap:20px;padding:18px 16px;margin-inline:-16px;border-radius:12px;transition:opacity .3s,background .3s,transform .3s}
+.list:hover>.item:not(:hover){opacity:.45}
+.item:hover{background:var(--accent-soft)}
+.when{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-top:5px}
+.item h3{font-family:var(--f-display);font-size:1.08rem;font-weight:500;margin:0;line-height:1.35}
+.item h3 span{color:var(--muted);font-weight:400}
+.item p{color:var(--muted);font-size:.93rem;margin:8px 0 0}
+.item ul{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:.93rem}
+.item li{margin-bottom:4px}
+.item:hover h3 .arr{transform:translate(3px,-3px)}
+.arr{display:inline-block;transition:transform .25s;color:var(--accent)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:14px 0 0}
+.tags li{font-size:.74rem;font-weight:500;color:var(--accent);background:var(--accent-soft);padding:4px 12px;border-radius:999px;margin:0}
+
+/* filtres */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:-6px 0 20px}
+.chip{font:inherit;font-size:.8rem;cursor:pointer;color:var(--muted);background:none;border:1px solid var(--line);padding:6px 14px;border-radius:999px;transition:all .25s}
+.chip:hover{color:var(--fg);border-color:var(--accent)}
+.chip[aria-pressed="true"]{color:var(--bg);background:var(--accent);border-color:var(--accent)}
+.item.gone{display:none}
+
+/* cartes projets */
+.proj{grid-template-columns:minmax(0,1fr)}
+.proj .top{display:flex;justify-content:space-between;gap:16px;align-items:baseline;flex-wrap:wrap}
+.badge{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);padding:2px 10px;border-radius:6px;white-space:nowrap}
+.badge.live{color:var(--dot);border-color:var(--dot)}
+.stats{display:flex;flex-wrap:wrap;gap:12px 32px;margin:16px 0 0}
+.stat b{display:block;font-family:var(--f-display);font-size:1.7rem;line-height:1;color:var(--fg);font-variant-numeric:tabular-nums}
+.stat span{font-size:.76rem;color:var(--muted)}
+
+/* archive en lignes pointillées */
+.rows{list-style:none;padding:0;margin:0}
+.row{display:flex;align-items:baseline;gap:14px;padding:12px 0;transition:opacity .3s,color .3s}
+.rows:hover>.row:not(:hover){opacity:.45}
+.row .t{font-family:var(--f-display);font-weight:500;flex:none;max-width:70%}
+.row .t small{display:block;font-family:var(--f-body);font-weight:400;color:var(--muted);font-size:.82rem;margin-top:2px}
+.row .lead-line{flex:1;border-bottom:1px dotted var(--line);transform:translateY(-4px);min-width:16px}
+.row .d{font-family:var(--f-mono);font-size:.72rem;color:var(--muted);white-space:nowrap}
+
+/* compétences */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.skill{padding:20px;border:1px solid var(--line);border-radius:14px;background:var(--card);transition:transform .3s,border-color .3s}
+.skill:hover{transform:translateY(-3px);border-color:var(--accent)}
+.skill h4{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 12px;font-weight:500}
+.skill .tags{margin:0;gap:6px}
+.skill .tags li{background:var(--bg-2);color:var(--fg);font-weight:400}
+
+/* maintenant */
+.now{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:24px;position:relative;overflow:hidden}
+.now::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(var(--accent),transparent)}
+.now .stamp{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;margin-bottom:14px}
+.kv{display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px 20px;margin-top:18px;font-size:.93rem}
+.kv dt{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+.kv dd{margin:0}
+
+.contact-big{display:inline-block;font-family:var(--f-display);font-size:clamp(1.4rem,3.4vw,2.1rem);font-weight:500;border-bottom:2px solid var(--accent);padding-bottom:2px;transition:color .25s;word-break:break-all}
+.contact-big:hover{color:var(--accent)}
+.copy{margin-left:12px;font:inherit;font-size:.8rem;cursor:pointer;color:var(--muted);background:none;border:1px solid var(--line);border-radius:999px;padding:5px 14px;transition:all .25s}
+.copy:hover{color:var(--fg);border-color:var(--accent)}
+
+footer{padding:32px 0 48px;border-top:1px solid var(--line);font-size:.82rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+
+/* apparition au scroll : visible par défaut, animé seulement si JS actif */
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+.intro>*{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.intro>*:nth-child(2){animation-delay:.1s}.intro>*:nth-child(3){animation-delay:.2s}.intro>*:nth-child(4){animation-delay:.3s}
+.side-foot,.nav{animation:rise .9s .4s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* ---------- Mobile ---------- */
+@media (max-width:900px){
+  .wrap{grid-template-columns:minmax(0,1fr);gap:0}
+  .side{position:static;height:auto;padding-block:48px 24px;gap:28px}
+  .nav{flex-direction:row;flex-wrap:wrap;gap:4px 18px;margin-top:28px}
+  .nav a::before{display:none}
+  .nav a.on{color:var(--accent)}
+  .item{grid-template-columns:minmax(0,1fr);gap:4px}
+  .kv{grid-template-columns:minmax(0,1fr);gap:2px}
+  .kv dd{margin-bottom:10px}
+  .row .t{max-width:62%}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="spot" aria-hidden="true"></div>
+
+<div class="wrap">
+
+  <!-- ================= SIDEBAR ================= -->
+  <header class="side">
+    <div>
+      <div class="intro">
+        <h1 class="brand">Hayette<br>Medessoukou<span class="dot">.</span></h1>
+        <p class="role">Étudiante en <span class="swap" id="swap">Data Analytics</span></p>
+        <p class="tagline">Je transforme des données et des idées en outils clairs, utiles et bien construits.</p>
+        <div class="status"><span class="pulse"></span>Cherche un stage de 3 mois dès mars 2027</div>
+      </div>
+      <nav aria-label="Navigation">
+        <ul class="nav">
+          <li><a href="#apropos" class="on">À propos</a></li>
+          <li><a href="#parcours">Parcours</a></li>
+          <li><a href="#projets">Projets</a></li>
+          <li><a href="#competences">Compétences</a></li>
+          <li><a href="#maintenant">Maintenant</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="side-foot">
+      <div class="social">
+        <a href="https://github.com/MHayette" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg></a>
+        <!-- LinkedIn : décommente et remplace l'adresse par la tienne
+        <a href="https://www.linkedin.com/in/TON-PROFIL" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a>
+        -->
+        <a href="mailto:hayettemdsk@gmail.com" aria-label="E-mail"><svg viewBox="0 0 24 24"><path d="M2 5.5A1.5 1.5 0 0 1 3.5 4h17A1.5 1.5 0 0 1 22 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 18.5v-13Zm2.2.5L12 12.2 19.8 6H4.2ZM20 7.9l-7.4 5.9a1 1 0 0 1-1.2 0L4 7.9V18h16V7.9Z"/></svg></a>
+      </div>
+      <div class="mini"><span class="pulse"></span><span id="clock">Toulon</span><button class="theme" id="theme" type="button">Thème</button></div>
+    </div>
+  </header>
+
+  <!-- ================= CONTENU ================= -->
+  <main>
+
+    <section id="apropos">
+      <h2 class="h">À propos</h2>
+      <div class="lead">
+        <p class="rv">Je suis <strong>Hayette</strong>, étudiante en <strong>Master 1 Data Analytics et Stratégie de l'Information</strong> à l'Université de Toulon. Avant la data, j'ai passé plusieurs années comme <strong>développeuse front-end</strong> : c'est ce double regard qui fait ma différence.</p>
+        <p class="rv">Je sais construire une interface, puis <strong>analyser ce que les gens en font</strong> : nettoyer des données, repérer ce qui compte, modéliser, et raconter le résultat avec des visuels lisibles. J'aime les projets concrets, ceux qui répondent à un vrai besoin.</p>
+        <p class="rv">Mon objectif : devenir <strong>data analyste</strong>. Je cherche un <strong>stage de 3 mois dès mars 2027</strong> en Data Analytics ou Business Intelligence, et je suis mobile géographiquement. Mes outils : Python, SQL, Power Query, Power BI.</p>
+        <p class="rv">Hors cours, je veille sur les nouveautés techniques, j'écoute de la musique pop et je voyage. <a href="#maintenant">Voir ce que je fais en ce moment.</a></p>
+      </div>
+    </section>
+
+    <section id="parcours">
+      <h2 class="h">Parcours</h2>
+      <div class="list">
+        <article class="item rv">
+          <div class="when">09 — 10 / 2026</div>
+          <div>
+            <h3>Stage Data Analytics <span>· RESIL.IO Health</span></h3>
+            <p>Analyse des données de suivi des traitements et de la qualité de vie des patientes d'une application de santé : préparation et transformation des données, indicateurs, taux de participation au programme.</p>
+            <ul class="tags"><li>Power Query</li><li>Analyse de données</li><li>Indicateurs</li></ul>
+          </div>
+        </article>
+        <article class="item rv">
+          <div class="when">12/2020 — 08/2025</div>
+          <div>
+            <h3>Développeuse front-end <span>· Sodson Corp, Bénin</span></h3>
+            <p>Intégration de maquettes Figma en interfaces responsives pour des applications de gestion de centres emplisseurs de stations-service, de cartes rechargeables et de tickets de valeur, avec suivi des commandes en temps réel. Amélioration des parcours, maintenance corrective et évolutive.</p>
+            <ul class="tags"><li>JavaScript</li><li>Blazor</li><li>.NET MAUI</li><li>ASP.NET</li><li>Figma</li><li>Bootstrap</li></ul>
+          </div>
+        </article>
+        <article class="item rv">
+          <div class="when">Depuis 2026</div>
+          <div>
+            <h3>Master 1 Data Analytics et Stratégie de l'Information <span>· Université de Toulon</span></h3>
+            <p>Parcours DASI : analyse de données, business intelligence, gestion de projet, stratégie de l'information.</p>
+          </div>
+        </article>
+        <article class="item rv">
+          <div class="when">2025 — 2026</div>
+          <div>
+            <h3>Licence Statistiques et Big Data <span>· Université d'Aix-Marseille</span></h3>
+            <p>Statistiques, modélisation, tests, programmation pour la donnée.</p>
+          </div>
+        </article>
+        <article class="item rv">
+          <div class="when">2019</div>
+          <div>
+            <h3>Licence Systèmes Informatiques et Logiciels <span>· The West African Union University, Bénin</span></h3>
+            <p>Bases du génie logiciel, bases de données, développement web.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="projets">
+      <h2 class="h">Projets</h2>
+      <div class="filters rv" role="group" aria-label="Filtrer les projets">
+        <button class="chip" data-f="all" aria-pressed="true" type="button">Tous</button>
+        <button class="chip" data-f="data" aria-pressed="false" type="button">Data</button>
+        <button class="chip" data-f="dev" aria-pressed="false" type="button">Développement</button>
+        <button class="chip" data-f="projet" aria-pressed="false" type="button">Gestion de projet</button>
+      </div>
+
+      <div class="list" id="projlist">
+
+        <article class="item proj rv" data-cat="data">
+          <div class="top">
+            <h3>RESIL.IO Health — qualité de vie et suivi des traitements</h3>
+            <span class="badge">09 — 10 / 2026</span>
+          </div>
+          <p>Analyse des traitements renseignés et des prises (prises / skippées), des indicateurs de qualité de vie (fatigue, douleurs articulaires, sommeil, humeur, brouillard mental, bouffées de chaleur) et de la participation au programme personnalisé. Construction de tables d'analyse consolidées.</p>
+          <ul class="tags"><li>Power Query</li><li>Nettoyage de données</li><li>KPI</li><li>Qualité de vie</li></ul>
+        </article>
+
+        <article class="item proj rv" data-cat="data">
+          <div class="top">
+            <h3><a href="https://github.com/MHayette/retraite-satisfaction" target="_blank" rel="noopener">Satisfaction des résidents en maison de retraite <span class="arr">↗</span></a></h3>
+            <span class="badge">02 — 04 / 2026</span>
+          </div>
+          <p>Nettoyage, exploration et modélisation statistique d'une enquête de satisfaction. Visualisation par histogrammes, bar charts et boxplots, puis régression linéaire, Random Forest et ANOVA pour identifier ce qui pèse vraiment sur la satisfaction : hygiène, soins, réconfort, compétence.</p>
+          <div class="stats">
+            <div class="stat"><b data-count="300">300</b><span>résidents analysés</span></div>
+            <div class="stat"><b data-count="16">16</b><span>variables</span></div>
+            <div class="stat"><b data-count="4">4</b><span>déterminants clés</span></div>
+          </div>
+          <ul class="tags"><li>Python</li><li>R</li><li>Pandas</li><li>Matplotlib</li><li>Scikit-learn</li><li>ANOVA</li></ul>
+        </article>
+
+        <article class="item proj rv" data-cat="dev projet">
+          <div class="top">
+            <h3>Aide au diagnostic phytosanitaire des arbres</h3>
+            <span class="badge live">Conception MVP</span>
+          </div>
+          <p>Cahier des charges d'une application pour les agents de terrain qui soignent palmiers et pins, dans le cadre du défi Arbor'IA de la ville de Sainte-Maxime. Parcours complet : identifier l'espèce, capturer, contextualiser, comparer les 3 hypothèses les plus probables, décider, suivre. Priorités vert / orange / rouge, fonctionnement hors ligne, cartographie, tableau de bord et exports PDF / CSV.</p>
+          <ul class="tags"><li>PWA</li><li>Hors ligne</li><li>Cahier des charges</li><li>UX terrain</li></ul>
+        </article>
+
+        <article class="item proj rv" data-cat="projet">
+          <div class="top">
+            <h3>Too Good To Go — product backlog</h3>
+            <span class="badge">Projet de groupe</span>
+          </div>
+          <p>Product backlog de l'application construit autour d'un persona, Tony, étudiant à l'Université de Toulon : user stories, fonctionnalités, design, développement et contenus. Chaque user story est suivie sur un tableau Trello.</p>
+          <ul class="tags"><li>User stories</li><li>Agile</li><li>Persona</li><li>Trello</li></ul>
+        </article>
+
+        <article class="item proj rv" data-cat="dev projet">
+          <div class="top">
+            <h3>SOL'UT — site solidaire et collecte de dons</h3>
+            <span class="badge live">En cours · groupe</span>
+          </div>
+          <p>Association étudiante qui collecte des fonds, grâce à une tombola intergénérationnelle et à un live en ligne, pour les reverser à des associations partenaires. J'ai travaillé sur l'étude technique du site vitrine : architecture WordPress, menus, collecte de dons en ligne et intégration du streaming. Dossier économique avec Social Lean Canvas.</p>
+          <ul class="tags"><li>WordPress</li><li>HelloAsso</li><li>Twitch / YouTube Live</li><li>Social Lean Canvas</li></ul>
+        </article>
+
+        <article class="item proj rv" data-cat="dev projet">
+          <div class="top">
+            <h3>SaaS de traçabilité des transactions mobile money</h3>
+            <span class="badge live">Idée en réflexion</span>
+          </div>
+          <p>Les agents de mobile money perdent un temps fou à retrouver une opération faite il y a dix jours : SMS effacés, cahiers incomplets. Ce service garde la trace de chaque transaction pour l'agent et permet au propriétaire de la cabine de suivre l'activité en temps réel. Contrainte de départ : les agents utilisent des téléphones à touches.</p>
+          <ul class="tags"><li>Product discovery</li><li>SaaS</li><li>Mobile money</li></ul>
+        </article>
+      </div>
+
+      <h2 class="h" style="margin-top:56px">Autres réalisations</h2>
+      <ul class="rows rv" id="archive">
+        <li class="row" data-cat="dev"><span class="t">Application mobile pour agents de vente de stations-service<small>.NET MAUI</small></span><span class="lead-line"></span><span class="d">2020 — 2025</span></li>
+        <li class="row" data-cat="dev"><span class="t">Refonte d'une application de restauration<small>Blazor Web App et WebAssembly</small></span><span class="lead-line"></span><span class="d">Développement</span></li>
+        <li class="row" data-cat="projet"><span class="t">Conflit de l'autoroute A69<small>Analyse des acteurs avec la matrice CAPE, dossier et soutenance, groupe de 6</small></span><span class="lead-line"></span><span class="d">2026</span></li>
+        <li class="row" data-cat="projet"><span class="t">Campagne de communication Toit à Moi<small>Affiche, article et stratégie réseaux sociaux, Mlle Pitch Awards 2027</small></span><span class="lead-line"></span><span class="d">2026</span></li>
+        <li class="row" data-cat="data projet"><span class="t">Tableau de bord du micro-entrepreneur<small>Outil Excel : encaissements, cotisations URSSAF, plafonds et TVA</small></span><span class="lead-line"></span><span class="d">En cours</span></li>
+      </ul>
+    </section>
+
+    <section id="competences">
+      <h2 class="h">Compétences</h2>
+      <div class="skills">
+        <div class="skill rv"><h4>Analyse de données</h4><ul class="tags"><li>Statistiques</li><li>Régressions</li><li>ANOVA, Tukey</li><li>Python</li><li>R</li><li>SQL</li><li>Pandas</li><li>Matplotlib</li><li>Scikit-learn</li></ul></div>
+        <div class="skill rv"><h4>Business Intelligence</h4><ul class="tags"><li>Power BI</li><li>Power Query</li></ul></div>
+        <div class="skill rv"><h4>Bases de données</h4><ul class="tags"><li>MySQL</li><li>MongoDB</li><li>NoSQL</li><li>UML</li></ul></div>
+        <div class="skill rv"><h4>Programmation</h4><ul class="tags"><li>JavaScript</li><li>PHP</li><li>Python</li><li>C#</li><li>SAS</li><li>HTML5</li><li>CSS3</li></ul></div>
+        <div class="skill rv"><h4>Frameworks</h4><ul class="tags"><li>ASP.NET</li><li>Blazor</li><li>.NET MAUI</li><li>Bootstrap</li></ul></div>
+        <div class="skill rv"><h4>Outils et méthodes</h4><ul class="tags"><li>Git / GitHub</li><li>Postman</li><li>Jupyter</li><li>Jira</li><li>Agile</li><li>Scrum</li></ul></div>
+        <div class="skill rv"><h4>Langues</h4><ul class="tags"><li>Français · courant</li><li>Anglais · B1</li></ul></div>
+      </div>
+    </section>
+
+    <section id="maintenant">
+      <h2 class="h">Maintenant</h2>
+      <div class="now rv">
+        <div class="stamp"><span>Maintenant</span><span id="nowdate">décembre 2026</span></div>
+        <p>Je finis le premier semestre de mon Master 1 à Toulon, entre projets de groupe et rendus avant Noël. Je construis ce portfolio pour rassembler tout ce que j'ai appris et fabriqué, côté data comme côté code.</p>
+        <dl class="kv">
+          <dt>Recherche</dt><dd>Un stage de 3 mois dès mars 2027 en Data Analytics ou Business Intelligence</dd>
+          <dt>En cours</dt><dd>SOL'UT, campagne Toit à Moi, backlog Too Good To Go</dd>
+          <dt>Je construis</dt><dd>Un tableau de bord Excel pour micro-entrepreneurs</dd>
+          <dt>Objectif</dt><dd>Devenir data analyste</dd>
+        </dl>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2 class="h">Contact</h2>
+      <div class="lead">
+        <p class="rv">Un stage à proposer, un projet de données à analyser ou simplement envie d'échanger ? Écris-moi.</p>
+        <p class="rv"><a class="contact-big" href="mailto:hayettemdsk@gmail.com">hayettemdsk@gmail.com</a><button class="copy" id="copy" type="button">Copier</button></p>
+      </div>
+    </section>
+
+    <footer>
+      <span>© <span id="yr">2026</span> Hayette Medessoukou</span>
+      <span>Conçu à la main en HTML, CSS et JavaScript.</span>
+    </footer>
+  </main>
+</div>
+
+<script>
+(function(){
+  var d=document, root=d.documentElement;
+  root.classList.add('js');
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* année + date */
+  d.getElementById('yr').textContent=new Date().getFullYear();
+  var nd=d.getElementById('nowdate');
+  try{nd.textContent=new Date().toLocaleDateString('fr-FR',{month:'long',year:'numeric'})}catch(e){}
+
+  /* horloge Toulon */
+  var clock=d.getElementById('clock');
+  function tick(){try{clock.textContent='Toulon '+new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Paris'})}catch(e){}}
+  tick();setInterval(tick,20000);
+
+  /* mots qui tournent */
+  var words=['Data Analytics','Business Intelligence','Statistiques et Big Data','Développement web'];
+  var sw=d.getElementById('swap'),wi=0;
+  if(!reduce){setInterval(function(){
+    sw.classList.add('out');
+    setTimeout(function(){wi=(wi+1)%words.length;sw.textContent=words[wi];sw.classList.remove('out')},350);
+  },2800);}
+
+  /* thème */
+  var tb=d.getElementById('theme');
+  try{var s=localStorage.getItem('theme');if(s)root.setAttribute('data-theme',s)}catch(e){}
+  tb.addEventListener('click',function(){
+    var cur=root.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+    var next=cur==='dark'?'light':'dark';
+    root.setAttribute('data-theme',next);
+    try{localStorage.setItem('theme',next)}catch(e){}
+  });
+
+  /* halo curseur */
+  var spot=d.querySelector('.spot');
+  if(!reduce){addEventListener('pointermove',function(e){spot.style.setProperty('--mx',e.clientX+'px');spot.style.setProperty('--my',e.clientY+'px')},{passive:true});}
+
+  /* apparition au scroll */
+  var rv=[].slice.call(d.querySelectorAll('.rv'));
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);countUp(e.target)}
+    })},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+    rv.forEach(function(el,i){el.style.transitionDelay=(i%4)*60+'ms';io.observe(el)});
+    setTimeout(function(){rv.forEach(function(el){el.classList.add('in')})},2500);
+  }else{rv.forEach(function(el){el.classList.add('in')})}
+
+  /* compteurs */
+  function countUp(scope){
+    if(reduce)return;
+    scope.querySelectorAll('[data-count]').forEach(function(n){
+      var to=+n.dataset.count,t0=null;
+      function f(t){if(!t0)t0=t;var p=Math.min((t-t0)/1100,1);n.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)}
+      n.textContent='0';requestAnimationFrame(f);
+    });
+  }
+
+  /* navigation active */
+  var links=[].slice.call(d.querySelectorAll('.nav a'));
+  var secs=links.map(function(a){return d.querySelector(a.getAttribute('href'))});
+  function spy(){
+    var y=scrollY+innerHeight*0.35,cur=0;
+    secs.forEach(function(s,i){if(s&&s.offsetTop<=y)cur=i});
+    if(innerHeight+scrollY>=d.body.scrollHeight-4)cur=secs.length-1;
+    links.forEach(function(a,i){a.classList.toggle('on',i===cur)});
+  }
+  addEventListener('scroll',spy,{passive:true});spy();
+
+  /* filtres projets */
+  var chips=[].slice.call(d.querySelectorAll('.chip'));
+  var targets=[].slice.call(d.querySelectorAll('#projlist .item, #archive .row'));
+  chips.forEach(function(c){c.addEventListener('click',function(){
+    var f=c.dataset.f;
+    chips.forEach(function(x){x.setAttribute('aria-pressed',x===c?'true':'false')});
+    targets.forEach(function(el){
+      var show=f==='all'||el.dataset.cat.split(' ').indexOf(f)>-1;
+      el.classList.toggle('gone',!show);
+      if(show){el.classList.add('in')}
+    });
+  })});
+
+  /* copier l'e-mail */
+  var cp=d.getElementById('copy');
+  cp.addEventListener('click',function(){
+    var m='hayettemdsk@gmail.com';
+    function ok(){cp.textContent='Copié !';setTimeout(function(){cp.textContent='Copier'},1800)}
+    if(navigator.clipboard){navigator.clipboard.writeText(m).then(ok,function(){})}
+  });
+})();
+</script>
+</body>
+</html>
